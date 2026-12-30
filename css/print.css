@@ -1,0 +1,39 @@
+/* MOLP CLIENT ROOM — print: A4 brand document & delivery overview */
+#printArea { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #191919 !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: auto !important;
+  }
+  body > *:not(#printArea) { display: none !important; }
+  #app, #screenLayer, #modalRoot, #toast { display: none !important; }
+
+  #printArea { display: block !important; }
+
+  #printArea .a4-sheet {
+    width: 210mm;
+    min-height: 0;
+    margin: 0;
+    padding: 18mm 18mm 16mm;
+    box-shadow: none;
+    background: #FFFFFF;
+    color: #191919;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #printArea .a4-sheet + .a4-sheet { break-before: page; page-break-before: always; }
+  #printArea .a4-foot { position: static; margin-top: 10mm; }
+  #printArea .a4-sec { break-inside: avoid; page-break-inside: avoid; }
+  #printArea .a4-dlv-group { break-inside: avoid; page-break-inside: avoid; }
+  #printArea .a4-dlv-item { break-inside: avoid; }
+  #printArea .doc-stamp { display: none; }
+  #printArea .a4-titleblock h1 { font-size: 34pt; }
+  #printArea .a4-sec-body p { font-size: 9.2pt; line-height: 1.7; }
+}

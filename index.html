@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MOLP CLIENT ROOM — 1인 크리에이티브 스튜디오를 위한 가상 클라이언트 프로젝트 & 촬영 연출 데스크">
+<title>MOLP CLIENT ROOM</title>
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/work.css">
+<link rel="stylesheet" href="./css/stage.css">
+<link rel="stylesheet" href="./css/screen.css">
+<link rel="stylesheet" href="./css/print.css">
+</head>
+<body data-mode="work">
+
+<div id="app">
+  <header id="topbar">
+    <div class="tb-brand">
+      <span class="tb-mark">MOLP</span>
+      <span class="tb-name">CLIENT ROOM</span>
+    </div>
+    <nav class="tb-modes" id="modeNav" aria-label="모드 전환">
+      <button type="button" data-mode="work">WORK</button>
+      <button type="button" data-mode="stage">STAGE</button>
+      <button type="button" data-mode="screen">SCREEN</button>
+      <button type="button" data-mode="popup" id="btnPopupScreen">OPEN SCREEN WINDOW</button>
+    </nav>
+    <div class="tb-right">
+      <span class="tb-fict" id="tbFict">가상 의뢰 · FICTIONAL</span>
+      <span class="tb-proj" id="tbProj">CLIENT 001 — UNSEEN</span>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <button type="button" class="tb-btn" id="btnBackup">백업(JSON)</button>
+      <button type="button" class="tb-btn" id="btnRestore">복원(JSON)</button>
+      <span class="tb-save" id="autosaveStatus" data-state="saved">자동저장됨</span>
+      <input type="file" id="restoreInput" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <div id="workLayout">
+    <aside id="sidebar">
+      <div id="sbProjects"></div>
+      <div id="menuBlock"></div>
+    </aside>
+    <main id="center"></main>
+    <aside id="rightPane"></aside>
+  </div>
+
+  <div id="stageLayout" hidden data-status="idle">
+    <div class="stage-head">
+      <div class="sh-left">
+        <span class="sh-live"><i></i></span>
+        <span class="sh-status" id="stageStatus">STANDBY</span>
+        <span class="sh-sub" id="stageStatusSub">READY</span>
+      </div>
+      <div class="sh-right">
+        <div class="seg-dark" id="ratioSwitch" role="group" aria-label="화면 비율">
+          <button type="button" data-ratio="16:9">16:9</button>
+          <button type="button" data-ratio="9:16">9:16</button>
+        </div>
+        <button type="button" class="sh-btn" id="wmToggle">가상 의뢰 배지 ON</button>
+        <button type="button" class="sh-btn" id="muteToggle">SFX ON</button>
+        <button type="button" class="sh-btn" id="stageFsBtn">F 전체화면</button>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <aside class="stage-cues">
+        <div class="pane-title">CUE LIST <span class="pane-count" id="cueCount">09</span></div>
+        <div class="cue-list" id="cueList"></div>
+        <div class="cue-add">
+          <select id="cueAddType" aria-label="추가할 큐 유형">
+            <option value="call">전화 수신 · INCOMING CALL</option>
+            <option value="email">신규 이메일 도착 · NEW EMAIL</option>
+            <option value="message">고객사 메시지 수신 · CLIENT MESSAGE</option>
+            <option value="document">브랜드 문서 도착 · BRAND DOCUMENT</option>
+            <option value="feedback">수정 및 피드백 요청 · REVISION REQUEST</option>
+            <option value="approval">기획안 승인 · PROPOSAL APPROVED</option>
+            <option value="delivery">최종 납품 완료 · FINAL DELIVERY</option>
+            <option value="opening">프로젝트 오프닝 · PROJECT OPENING</option>
+            <option value="blackout">검은 화면 전환 · BLACKOUT</option>
+          </select>
+          <button type="button" class="t-btn" id="cueAddBtn">+ 큐 추가</button>
+        </div>
+        <div class="cue-tip">항목을 끌어 순서를 바꾸거나 ↑↓ 버튼으로 이동합니다.</div>
+      </aside>
+
+      <section class="stage-center">
+        <div class="preview-wrap">
+          <div class="preview-host" id="previewHost"></div>
+          <span class="preview-label">LIVE PREVIEW</span>
+        </div>
+        <div class="timer-row">
+          <div class="timer-block">
+            <div class="timer-label" id="timerLabel">STANDBY</div>
+            <div class="timer-digits" id="timerDigits">00:00</div>
+            <div class="timer-sub" id="timerSub">실행 대기</div>
+          </div>
+          <div class="transport">
+            <button type="button" class="t-btn primary" id="btnRun">RUN</button>
+            <button type="button" class="t-btn" id="btnStop">STOP</button>
+            <button type="button" class="t-btn" id="btnReplay">REPLAY</button>
+            <button type="button" class="t-btn" id="btnNext">NEXT</button>
+            <button type="button" class="t-btn" id="btnCancel">CANCEL</button>
+            <button type="button" class="t-btn" id="btnReset">RESET</button>
+          </div>
+        </div>
+        <div class="queue-row">
+          <div class="pane-title">CUE ORDER QUEUE</div>
+          <div class="queue-strip" id="queueStrip"></div>
+        </div>
+        <div class="shortcut-row">
+          <div class="pane-title">SHORTCUTS <span class="sc-note">입력창 밖에서만 동작</span></div>
+          <div class="shortcut-map" id="shortcutMap"></div>
+        </div>
+      </section>
+
+      <aside class="stage-editor" id="cueEditor"></aside>
+    </div>
+  </div>
+</div>
+
+<div id="screenLayer" hidden></div>
+<div id="modalRoot" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="./js/util.js"></script>
+<script src="./js/seed.js"></script>
+<script src="./js/store.js"></script>
+<script src="./js/sfx.js"></script>
+<script src="./js/bus.js"></script>
+<script src="./js/controller.js"></script>
+<script src="./js/screen.js"></script>
+<script src="./js/stage.js"></script>
+<script src="./js/work.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
